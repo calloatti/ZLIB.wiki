@@ -33,7 +33,7 @@ Simmilar to **_zipaddfile** but to save arbitrary strings to a file in the zip f
 
 ***
 
-_zipclosep(zipfilename, [pzipfilecomment], [puselzma])
+## _zipclose(zipfilename, [pzipfilecomment], [puselzma])
 
 **zipfilename** Name of the zip file
 
@@ -42,6 +42,14 @@ _zipclosep(zipfilename, [pzipfilecomment], [puselzma])
 **puselzma** If .t., uses LZMA instead of zlib's deflate as the compression method.
 
 ***
+
+# How it works:
+
+_zipopen just creates a temporary cursor. 
+
+_zipaddfile and _zipaddblob just add records to this cursor. When you use _zipaddblob, the actual blobdata is saved in a memo binary field in the cursor.
+
+_zlipclose is where all the actual work is done. A zip object is instantiated that manages each file to be added to the zip file. The temporary cursor is scanned, and for each record a local file header is created and written to the zip file, then the actual compressed data is written, then a data descriptor, the central file header is saved on the cursor. After writing all the files, the cursor is scanned again and all the central file headers are written to the zip file, then a end of central directory record.
 
 ## _zipreport(pzipfile)
 
