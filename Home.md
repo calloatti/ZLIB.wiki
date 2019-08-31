@@ -33,3 +33,21 @@ Simmilar to **_zipaddfile** but to save arbitrary strings to a file in the zip f
 
 ***
 
+_zipclosep(zipfilename, [pzipfilecomment], [puselzma])
+
+**zipfilename** Name of the zip file
+
+**pzipfilecomment** Adds a comment to the zip file
+
+**puselzma** If .t., uses LZMA instead of zlib's deflate as the compression method.
+
+***
+
+## _zipreport(pzipfile)
+
+creates a report with the same name as the zip file and a txt extension. Reports on the internal structure of the zip file. I used it for testing that the zip functions work as intended.
+
+***
+
+There are many other functions available. Some of them may be work in progress. The zip creation functions do work.
+
